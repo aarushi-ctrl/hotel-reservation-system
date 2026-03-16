@@ -1,0 +1,152 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Hotel
+{
+private:
+    int roomNo;
+    string name;
+    int days;
+
+public:
+
+    void reserveRoom()
+    {
+        cout << "Enter Room Number: ";
+        cin >> roomNo;
+
+        cout << "Enter Customer Name: ";
+        cin >> name;
+
+        cout << "Enter number of days to stay: ";
+        cin >> days;
+
+        cout << "Room reserved successfully\n";
+    }
+
+    int getRoomNo()
+    {
+        return roomNo;
+    }
+
+    void display()
+    {
+        cout << "\nRoom Number: " << roomNo << endl;
+        cout << "Customer Name: " << name << endl;
+        cout << "Days of Stay: " << days << endl;
+    }
+
+    void updateReservation()
+    {
+        cout << "Enter new customer name: ";
+        cin >> name;
+
+        cout << "Enter new number of days: ";
+        cin >> days;
+
+        cout << "Reservation updated\n";
+    }
+
+    void cancelReservation()
+    {
+        roomNo = 0;
+        name = "";
+        days = 0;
+
+        cout << "Reservation cancelled\n";
+    }
+};
+
+int main()
+{
+    Hotel rooms[100];
+    int total = 0;
+    int choice;
+
+    while(true)
+    {
+        cout << "\n===== HOTEL RESERVATION SYSTEM =====\n";
+        cout << "1. Add Reservation\n";
+        cout << "2. View Reservations\n";
+        cout << "3. Search Reservation\n";
+        cout << "4. Update Reservation\n";
+        cout << "5. Cancel Reservation\n";
+        cout << "6. Exit\n";
+
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        if(choice == 1)
+        {
+            rooms[total].reserveRoom();
+            total++;
+        }
+
+        else if(choice == 2)
+        {
+            for(int i=0;i<total;i++)
+            {
+                rooms[i].display();
+            }
+        }
+
+        else if(choice == 3)
+        {
+            int room;
+            cout << "Enter room number to search: ";
+            cin >> room;
+
+            for(int i=0;i<total;i++)
+            {
+                if(rooms[i].getRoomNo() == room)
+                {
+                    rooms[i].display();
+                }
+            }
+        }
+
+        else if(choice == 4)
+        {
+            int room;
+            cout << "Enter room number to update: ";
+            cin >> room;
+
+            for(int i=0;i<total;i++)
+            {
+                if(rooms[i].getRoomNo() == room)
+                {
+                    rooms[i].updateReservation();
+                }
+            }
+        }
+
+        else if(choice == 5)
+        {
+            int room;
+            cout << "Enter room number to cancel: ";
+            cin >> room;
+
+            for(int i=0;i<total;i++)
+            {
+                if(rooms[i].getRoomNo() == room)
+                {
+                    rooms[i].cancelReservation();
+                }
+            }
+        }
+
+        else if(choice == 6)
+        {
+            cout << "Thank you!\n";
+            break;
+        }
+
+        else
+        {
+            cout << "Invalid choice\n";
+        }
+    }
+
+    return 0;
+}
